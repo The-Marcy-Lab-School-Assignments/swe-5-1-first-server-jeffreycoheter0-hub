@@ -66,10 +66,10 @@ This assignment has 11 requirements:
 
 **Server Setup Requirements**
 
-- [ ] A `server.js` file exists at the root of the repository
-- [ ] `server.js` uses `require('node:http')` — no npm packages
-- [ ] `http.createServer()` is used to create the server
-- [ ] The server listens on port `8080`
+- [x] A `server.js` file exists at the root of the repository
+- [x] `server.js` uses `require('node:http')` — no npm packages
+- [x] `http.createServer()` is used to create the server
+- [x] The server listens on port `8080`
 
 **Request Logging Requirements**
 
