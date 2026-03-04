@@ -11,6 +11,7 @@ Your responses will be evaluated out of 6 points. You can earn 3 points for writ
 What does it mean for a server to be "listening"? In your answer, explain the roles of **host**, **port**, and **localhost**.
 
 **Your answer here**:
+When a server is “listening,” it means the server is actively waiting for incoming data/requests from a client so it can respond. A **host** is the device that is currently running. A **port** is a route used to allow data to be sent correctly to an application. **localhost** refers to the local device running the server, instead of a remote one.
 
 ---
 
@@ -19,6 +20,9 @@ What does it mean for a server to be "listening"? In your answer, explain the ro
 In the callback passed to `http.createServer((req, res) => { ... })`, what are `req` and `res`? Give at least one example of a property or method from each, and explain what it does.
 
 **Your answer here**:
+In the callback passed to `http.createServer((req, res) => { ... })`, `req` is the incoming request object from the client, such as a URL and method. For example, `req.method` tells you if the request is a GET or POST request.
+
+`res` is the server response object used to send back data to the client. For example, `res.end` finishes the response. 
 
 ---
 
@@ -27,3 +31,4 @@ In the callback passed to `http.createServer((req, res) => { ... })`, what are `
 What is **routing** in the context of a server, and how do you implement it using `node:http`? Why is it important to use `return` after calling `res.end()`?
 
 **Your answer here**:
+**Routing** is determining how a server responds to a URL and HTTP:METHOD request. It is essential to use `return` after calling `res.end()` because `res.end()` informs the server that you are finished sending a response, but it may still look for other requests, potentially causing errors. `return` ensures the function stops executing.
