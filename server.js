@@ -4,6 +4,8 @@ const server = http.createServer((req, res) => { // creating server & passing ba
     // All request handling goes here
     const { method, url } = req;
 
+    console.log(`${method} ${url} ${new Date().toISOString()}`);
+
     if (method === 'GET' && url === '/') {
         res.writeHead(200, { 'Content-Type': 'text/plain' });
         res.end('Hello World!');
@@ -14,22 +16,30 @@ const server = http.createServer((req, res) => { // creating server & passing ba
         res.writeHead(200, { 'Content-Type': 'application/json' });
         const responseBody = JSON.stringify({ setup: 'Why was 6 scared of 7?', punchline: 'Because 7 ATE 9!' });
         res.end(responseBody);
+        return;
     }
 
-    if (method === 'GET' && url === '/api/rollDie') {
-        const { pathname, searchParams } = new URL(req.url, 'http://localhost:8080');
-        const quantity = parseInt(searchParams.get('quantity'));
+    if (method === 'GET' && url.startsWith('/api/rollDie')) {
+        const { searchParams } = new URL(req.url, 'http://localhost:8080');
+        let quantity = parseInt(searchParams.get('quantity'));
+        if (!Number.isInteger(quantity) || quantity < 1) {
+            quantity = 1;
+        }
         const dieArr = [];
-        if (!searchParams) {
-            dieArr.push(Math.random())
+        for (let i = 0; i < quantity; i++) {
+            dieArr.push(Math.floor(Math.random() * 6) + 1);
         }
         res.writeHead(200, { 'Content-Type': 'application/json' });
-        const responseBody = JSON.stringify({ rolls: [...dieArr] });
+        const responseBody = JSON.stringify({ rolls: dieArr });
         res.end(responseBody);
+        return;
     }
+
+    res.writeHead(404, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ error: 'Not found' }));
+    return;
 });
 
-server.listen(8081, () => { // starting the server to listen for requests
-    console.log('Server listening on http://localhost:8081');
-    // I was not able to get 8080 to work so used 8081
+server.listen(8080, () => { // starting the server to listen for requests
+    console.log('Server listening on http://localhost:8080');
 });
